@@ -4,7 +4,7 @@
 **Category:** Linux  
 **Difficulty:** Easy/Medium  
 **Platform:** TryHackMe  
-**Room:** tryhackme.com/room/vulnnetinternal  
+**Room:** [tryhackme.com/room/vulnnetinternal](https://tryhackme.com/room/vulnnetinternal)  
 **Target OS:** Linux (Ubuntu 20.04)  
 **Solver:** zham
 
