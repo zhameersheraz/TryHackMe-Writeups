@@ -4,7 +4,7 @@
 **Category:** Web  
 **Difficulty:** Easy  
 **Platform:** TryHackMe  
-**Room:** tryhackme.com/room/easypeasyctf  
+**Room:** [tryhackme.com/room/easypeasyctf](https://tryhackme.com/room/easypeasyctf)  
 **Target OS:** Linux (Ubuntu)  
 **Solver:** zham
 
