@@ -4,7 +4,7 @@
 **Category:** Reverse Engineering  
 **Difficulty:** Easy  
 **Platform:** TryHackMe  
-**Room:** tryhackme.com/room/compiled  
+**Room:** [tryhackme.com/room/compiled](https://tryhackme.com/room/compiled)  
 **Target OS:** N/A (Binary Analysis)  
 **Solver:** zham
 
@@ -39,11 +39,16 @@ file Compiled-1688545393558.Compiled
 ELF 64-bit LSB pie executable, x86-64, dynamically linked, not stripped
 ```
 
+**What we know:**
+- 64-bit ELF Linux binary
+- Dynamically linked (uses external libraries like libc)
+- **Not stripped** — symbol names are preserved, which helps with analysis
+
 ---
 
 ## Step 2: Try ltrace
 
-`ltrace` intercepts library calls like `strcmp()` — sometimes it directly shows the password being compared.
+`ltrace` intercepts library calls like `strcmp()` and prints both arguments — often revealing a hardcoded password comparison directly.
 
 ```bash
 ltrace ./Compiled-1688545393558.Compiled
@@ -57,7 +62,7 @@ strcmp("", "_init")        = -95
 printf("Try again!")
 ```
 
-`scanf` returned 0 — it didn't capture the input properly. `ltrace` alone wasn't enough here.
+`scanf` returned 0 — it didn't capture the input properly. The `strcmp` calls were comparing empty strings against symbol names. `ltrace` alone was not enough here.
 
 ---
 
@@ -77,7 +82,7 @@ Correct!
 Try again!
 ```
 
-Pieces are visible but without disassembly, it's hard to know how they connect.
+This is exactly the room's hint in action — strings can only help you so far. The pieces are visible but the logic connecting them is not.
 
 ---
 
@@ -113,7 +118,7 @@ call strcmp(s1, "_init")
 **The logic:**
 - `scanf("DoYouEven%sCTF")` reads input and extracts the `%s` middle part into `s1`
 - `s1` is then compared against `"_init"`
-- So the correct input is `DoYouEven_init` — scanf captures `_init` as `s1`, hits the newline, and stops
+- To get `Correct!`, `s1` must equal `"_init"` — so type `DoYouEven_init` and scanf captures `_init` as `s1`, stops at the newline
 
 ---
 
@@ -134,14 +139,17 @@ Password: Correct!
 
 ## Mistakes Made
 
+### ❌ ltrace showed wrong strcmp arguments
+After typing `test`, ltrace showed `strcmp("", "__dso_handle")` — an empty string, not `"test"`. The `scanf` format `DoYouEven%sCTF` requires input to match that exact pattern. Typing just `test` doesn't match the `DoYouEven` prefix, so `scanf` captured nothing and left `s1` empty. This is why disassembly is necessary to understand the exact format expected.
+
 ### ❌ Tried `DoYouEvenStringsForNoobCTF` as the password
-Saw `StringsI` + `sForNoob` in strings output and assumed it was the answer. Those strings are just built on the stack as a red herring — never actually used as the password comparison.
+Saw `StringsI` + `sForNoob` + `DoYouEven%sCTF` in strings output and assumed the password was some combination of those. Those strings are built on the stack for a different check path in the binary — without disassembly, there's no way to know which string is actually compared at runtime.
 
 ### ❌ Tried `DoYouEven_initCTF` instead of `DoYouEven_init`
-Added `CTF` at the end thinking it was part of the password. But `scanf %s` stops at whitespace, not at the literal `CTF` suffix in the format string — so `_initCTF` got captured instead of just `_init`.
+Saw `DoYouEven%sCTF` in the format string and included `CTF` at the end. But `scanf %s` reads until whitespace — it does NOT stop at the literal `CTF` text after `%s` in the format. So `_initCTF` got captured instead of just `_init`.
 
 ### ❌ Ran shell commands inside GDB / Radare2
-Tried running `strings ./binary` while still inside GDB. These tools have their own shell — always type `quit` / `q` to exit first.
+Tried running `strings ./binary` while still inside GDB, which gave `Undefined command: "strings"`. GDB and radare2 have their own command shells — always type `quit` / `q` to exit first before running OS commands.
 
 ---
 
@@ -175,5 +183,7 @@ Input: "DoYouEven_init" → Correct!
 ## Key Takeaways
 
 1. **`strings` is a starting point, not the answer** — disassemble to understand how the strings are actually used
-2. **`scanf %s` stops at whitespace** — it does NOT stop at the literal text after `%s` in the format string
-3. **"Not stripped" binaries are easier** — function names like `main`, `strcmp` are preserved, making analysis faster
+2. **`ltrace` needs the right input format** — if `scanf` uses a pattern like `DoYouEven%sCTF`, input that doesn't match the prefix causes scanf to fail silently
+3. **`scanf %s` stops at whitespace** — it does NOT stop at the literal text after `%s` in the format string
+4. **"Not stripped" binaries are easier** — function names like `main`, `strcmp` are preserved, making analysis faster
+5. **Always exit tool shells before running OS commands** — GDB and radare2 have their own interpreters
