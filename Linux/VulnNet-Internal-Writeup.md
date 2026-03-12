@@ -1,7 +1,7 @@
 # VulnNet: Internal — TryHackMe Writeup
 
 **Challenge:** VulnNet: Internal  
-**Category:** Penetration Testing  
+**Category:** Linux  
 **Difficulty:** Easy/Medium  
 **Platform:** TryHackMe  
 **Room:** tryhackme.com/room/vulnnetinternal  
