@@ -1,11 +1,11 @@
 # TryHack3M: Bricks Heist — TryHackMe Writeup
 
-**Challenge:** TryHack3M: Bricks Heist
-**Category:** Web
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Room:** [tryhackme.com/room/tryhack3mbricksheist](https://tryhackme.com/room/tryhack3mbricksheist)
-**Target OS:** Linux
+**Challenge:** TryHack3M: Bricks Heist  
+**Category:** Web  
+**Difficulty:** Easy  
+**Platform:** TryHackMe  
+**Room:** [tryhackme.com/room/tryhack3mbricksheist](https://tryhackme.com/room/tryhack3mbricksheist)  
+**Target OS:** Linux  
 **Solver:** zham
 
 **Flags:**
