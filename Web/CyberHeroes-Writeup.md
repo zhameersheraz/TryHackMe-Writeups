@@ -1,12 +1,12 @@
 # CyberHeroes — TryHackMe Writeup
 
-**Challenge:** CyberHeroes
-**Category:** Web
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Room:** [tryhackme.com/room/cyberheroes](https://tryhackme.com/room/cyberheroes)
-**Target OS:** Linux
-**Solver:** zham
+**Challenge:** CyberHeroes  
+**Category:** Web  
+**Difficulty:** Easy  
+**Platform:** TryHackMe  
+**Room:** [tryhackme.com/room/cyberheroes](https://tryhackme.com/room/cyberheroes)  
+**Target OS:** Linux  
+**Solver:** zham  
 
 **Flag:** `flag{edb0be532c540b1a150c3a7e85d2466e}`
 
