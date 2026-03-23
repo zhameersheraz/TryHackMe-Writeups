@@ -8,7 +8,7 @@
 **Target OS:** Web-based (OSINT)  
 **Solver:** zham
 
-**Flags / Answers:**
+**Flags:**
 - Circuit name: `Pertamina Mandalika International Street Circuit`
 - Event date: `03-05/10/2025`
 - Restaurant name: `Cantina Mexicana`
