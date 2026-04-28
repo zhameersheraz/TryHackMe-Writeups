@@ -6,7 +6,7 @@
 **Platform:** TryHackMe  
 **Room:** [tryhackme.com/room/neighbour](https://tryhackme.com/room/neighbour)  
 **Target OS:** Linux  
-**Solver:** zham
+**Writeup by:** zham
 
 **Flags:**
 - Flag: `flag{66be95c478473d91a5358f2440c7af1f}`
@@ -17,7 +17,7 @@
 
 "Check out our new cloud service, Authentication Anywhere. Can you find other user's secrets?"
 
-A web challenge focused on **IDOR (Insecure Direct Object Reference)**. The app has a login page and a profile page. The goal is to access the admin's profile page while logged in as a guest.
+A web challenge focused on IDOR (Insecure Direct Object Reference). The app has a login page and a profile page. The goal is to access the admin's profile while logged in as a guest.
 
 ---
 
@@ -29,26 +29,48 @@ A web challenge focused on **IDOR (Insecure Direct Object Reference)**. The app 
 
 ---
 
+## Background Knowledge (Read This First!)
+
+### What is IDOR?
+
+IDOR (Insecure Direct Object Reference) is a vulnerability where an application uses a user-controlled value — like a URL parameter or form field — to directly reference an object such as a database record, file, or user profile, without checking whether the requesting user is actually allowed to access it.
+
+The application authenticates who you are, but never checks what you are allowed to do. So if the URL is `profile.php?user=guest`, nothing stops you from changing it to `profile.php?user=admin` — and the server happily returns the admin's data.
+
+### What is a Session Cookie?
+
+When you log in to a web app, the server creates a session and sends back a cookie that identifies you. On every subsequent request, your browser sends that cookie back so the server knows who you are. Without the cookie, the server treats you as unauthenticated and redirects you to the login page.
+
+In curl, I use `-c cookies.txt` to save the cookie after login and `-b cookies.txt` to send it on follow-up requests.
+
+---
+
 ## Step 1: Explore the Web App
 
-```bash
-curl http://10.48.140.192
+I start by reading the login page:
+
+```
+┌──(zham㉿kali)-[/media/sf_downloads]
+└─$ curl http://10.48.140.192
 ```
 
-**Result:**
-A login page. Hidden in the HTML comments:
+I check the HTML source carefully. Inside the comments I find:
+
 ```html
 <!-- use guest:guest credentials until registration is fixed. "admin" user account is off limits!!!!! -->
 ```
 
-✅ **Guest credentials found:** `guest:guest`
+The developer left guest credentials in the page source. The "off limits" warning is a clear hint that admin is the target.
 
 ---
 
 ## Step 2: Login as Guest
 
-```bash
-curl -s -c cookies.txt -X POST http://10.48.140.192/index.php \
+I log in using the guest credentials and save the session cookie:
+
+```
+┌──(zham㉿kali)-[/media/sf_downloads]
+└─$ curl -s -c cookies.txt -X POST http://10.48.140.192/index.php \
   -d "username=guest&password=guest" -L
 ```
 
@@ -57,16 +79,17 @@ curl -s -c cookies.txt -X POST http://10.48.140.192/index.php \
 Hi, guest. Welcome to our site. Try not to peep your neighbor's profile.
 ```
 
-Login successful. The session cookie is saved in `cookies.txt`. Also noted the redirect goes to `profile.php?user=guest` — the parameter is `user`.
+Login works. The response also shows the page redirected to `profile.php?user=guest` — which tells me the parameter name is `user`, not `username` or `id`.
 
 ---
 
 ## Step 3: Access Admin Profile (IDOR)
 
-Change the `user` parameter from `guest` to `admin`:
+I reuse the saved session cookie but change the `user` parameter from `guest` to `admin`:
 
-```bash
-curl -s -b cookies.txt "http://10.48.140.192/profile.php?user=admin"
+```
+┌──(zham㉿kali)-[/media/sf_downloads]
+└─$ curl -s -b cookies.txt "http://10.48.140.192/profile.php?user=admin"
 ```
 
 **Result:**
@@ -74,16 +97,14 @@ curl -s -b cookies.txt "http://10.48.140.192/profile.php?user=admin"
 Hi, admin. Welcome to your site. The flag is: flag{66be95c478473d91a5358f2440c7af1f}
 ```
 
-✅ **Flag: `flag{66be95c478473d91a5358f2440c7af1f}`**
-
-**Why this works:** The app uses the `user` parameter in the URL to determine which profile to display. It never checks if the logged-in user is allowed to view that profile — a classic IDOR vulnerability.
+The app never checks whether the logged-in user is allowed to view the requested profile. It just takes the `user` parameter and looks it up directly — a classic IDOR.
 
 ---
 
 ## Mistakes Made
 
-### ❌ Used `?username=admin` instead of `?user=admin`
-First tried `profile.php?username=admin` which returned a PHP warning — `Undefined array key "user"`. The correct parameter name `user` was revealed by checking the redirect URL after login: `profile.php?user=guest`.
+### Used ?username=admin instead of ?user=admin
+My first attempt was `profile.php?username=admin`, which returned a PHP warning: `Undefined array key "user"`. The correct parameter name `user` was visible in the redirect URL after logging in as guest: `profile.php?user=guest`. I should have checked the redirect before guessing parameter names.
 
 ---
 
@@ -98,11 +119,11 @@ First tried `profile.php?username=admin` which returned a PHP warning — `Undef
 ## Attack Chain Summary
 
 ```
-curl http://10.48.140.192 → login page with guest:guest in HTML comment
-   ↓
-Login as guest → session cookie saved, redirect to profile.php?user=guest
-   ↓
-Change ?user=guest to ?user=admin → admin profile with flag
+curl login page → HTML comment reveals guest:guest credentials
+   |
+POST login as guest → session cookie saved, redirect to profile.php?user=guest
+   |
+curl profile.php?user=admin with saved cookie → flag returned
 ```
 
 ---
@@ -117,7 +138,7 @@ Change ?user=guest to ?user=admin → admin profile with flag
 
 ## Key Takeaways
 
-1. **Always read HTML source and comments** — credentials and hints are often hidden there
-2. **Check redirect URLs** — the redirect to `profile.php?user=guest` revealed the correct parameter name
-3. **IDOR is about missing authorization** — the app authenticated the user but never checked if they were authorized to view another user's profile
-4. **Parameter names matter** — `username` and `user` are different; always verify the exact parameter from the app's own responses
+1. **Always read HTML source and comments** — credentials and hints are often left behind by developers in comments or hidden fields
+2. **Check redirect URLs** — the redirect to `profile.php?user=guest` revealed the exact parameter name before I even started attacking
+3. **IDOR is about missing authorization** — the app knew who I was (authenticated), but never checked what I was allowed to see (not authorized)
+4. **Parameter names matter** — `username` and `user` are different; always pull the correct name from the app's own responses rather than guessing
