@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/olympusroom  
 **Target OS:** Linux (Ubuntu 20.04)  
 **Writeup by:** zham  
-**Tags:** web  
 
 ---
 

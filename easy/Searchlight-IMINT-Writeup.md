@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/searchlightosint  
 **Target OS:** N/A (Open Source Intelligence)  
 **Writeup by:** zham  
-**Tags:** osint  
 
 ---
 

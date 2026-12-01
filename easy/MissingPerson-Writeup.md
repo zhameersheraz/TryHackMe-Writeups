@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/missingperson  
 **Target OS:** Web-based (OSINT)  
 **Writeup by:** zham  
-**Tags:** osint  
 
 ---
 

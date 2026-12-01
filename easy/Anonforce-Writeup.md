@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/bsidesgtanonforce  
 **Target OS:** Linux (Ubuntu 16.04)  
 **Writeup by:** zham  
-**Tags:** linux  
 
 ---
 

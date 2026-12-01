@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/vulnnetinternal  
 **Target OS:** Linux (Ubuntu 20.04)  
 **Writeup by:** zham  
-**Tags:** linux  
 
 ---
 

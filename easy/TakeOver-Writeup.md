@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/takeover  
 **Target OS:** N/A (Web / Network)  
 **Writeup by:** zham  
-**Tags:** web  
 
 ---
 

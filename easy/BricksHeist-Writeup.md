@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/tryhack3mbricksheist  
 **Target OS:** Linux  
 **Writeup by:** zham  
-**Tags:** web  
 
 ---
 

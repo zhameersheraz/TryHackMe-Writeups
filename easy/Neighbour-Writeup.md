@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/neighbour  
 **Target OS:** Linux  
 **Writeup by:** zham  
-**Tags:** web  
 
 ---
 

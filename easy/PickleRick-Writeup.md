@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/picklerick  
 **Target OS:** Linux (Ubuntu)  
 **Writeup by:** zham  
-**Tags:** web  
 
 ---
 

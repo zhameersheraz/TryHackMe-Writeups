@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/digdug  
 **Target OS:** N/A (DNS Server)  
 **Writeup by:** zham  
-**Tags:** networking  
 
 ---
 

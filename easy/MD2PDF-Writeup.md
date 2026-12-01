@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/md2pdf  
 **Target OS:** Linux (Ubuntu)  
 **Writeup by:** zham  
-**Tags:** web  
 
 ---
 

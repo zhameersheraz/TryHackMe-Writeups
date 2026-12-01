@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/archangel  
 **Target OS:** Linux (Ubuntu)  
 **Writeup by:** zham  
-**Tags:** linux  
 
 ---
 

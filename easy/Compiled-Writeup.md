@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/compiled  
 **Target OS:** N/A (Binary Analysis)  
 **Writeup by:** zham  
-**Tags:** reversing  
 
 ---
 

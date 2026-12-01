@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/thePhishingPond  
 **Target OS:** Web-based Game  
 **Writeup by:** zham  
-**Tags:** security-awareness  
 
 ---
 

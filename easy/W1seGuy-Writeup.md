@@ -7,7 +7,6 @@
 **Room:** tryhackme.com/room/w1seguy  
 **Target OS:** N/A (Network / Crypto)  
 **Writeup by:** zham  
-**Tags:** crypto  
 
 ---
 
