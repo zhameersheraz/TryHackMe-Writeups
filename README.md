@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="docs/logo.png" width="88" alt="TryHackMe">
+</div>
+
 # TryHackMe Write-ups
 
 Rooms from TryHackMe. The platform has no categories, so the folders are the difficulty it gives each room and the tag is on every write-up.
@@ -8,7 +12,7 @@ Rooms from TryHackMe. The platform has no categories, so the folders are the dif
 
 ---
 
-![A solve from this repository](docs/agent-t.png)
+![A solve from this repository](docs/session-anonforce.png)
 
 *A real session from one of the write-ups below.*
 
